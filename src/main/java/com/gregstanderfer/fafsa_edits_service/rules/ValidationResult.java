@@ -1,12 +1,12 @@
-package com.gregstanderfer.fafsa_edits_service.api;
+package com.gregstanderfer.fafsa_edits_service.rules;
 
 import java.util.List;
 
 /**
- * The result of applying edit rules to an application.
+ * The result of applying every edit rule to an application.
  *
- * @param success    true when no violations were found
- * @param violations the list of failed rules (empty when success is true)
+ * @param success    true when there are no ERROR-severity violations
+ * @param violations all violations found, sorted most-severe-first (empty when clean)
  */
 public record ValidationResult(
         boolean success,
