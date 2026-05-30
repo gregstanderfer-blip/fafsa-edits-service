@@ -146,6 +146,25 @@ curl -s -X POST http://localhost:8080/v1/application \
 }
 ```
 
+## Monitoring
+
+Spring Boot Actuator exposes operational endpoints, including metrics:
+
+```bash
+curl -s http://localhost:8080/actuator/metrics/fafsa.applications.validated
+curl -s http://localhost:8080/actuator/metrics/fafsa.rule.violations
+curl -s http://localhost:8080/actuator/metrics/fafsa.validation.duration
+```
+
+| Metric | Type | Tags | Meaning |
+|---|---|---|---|
+| `fafsa.applications.validated` | counter | `outcome` = valid \| invalid | Applications processed, by outcome |
+| `fafsa.rule.violations` | counter | `rule` = rule id | Violations raised, by rule |
+| `fafsa.validation.duration` | timer | — | Time to evaluate all rules per request |
+
+The application payload is never logged: it contains PII (SSN, date of birth,
+names). Only non-sensitive outcomes (counts and rule ids) are logged.
+
 ## Edit rules
 
 | Rule id | Description |
