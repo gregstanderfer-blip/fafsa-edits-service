@@ -15,14 +15,17 @@ import java.util.regex.Pattern;
  *
  * <p>The pattern is compiled once as a static {@link Pattern} (rather than per
  * call via {@code String.matches}) to keep the hot path allocation-light under
- * load. We validate the strict 9-digit form that the API contract uses; a
- * missing SSN is treated as a required-field violation since this rule owns the
- * field. Normalising separators such as "123-45-6789" would be a small
- * extension if the contract ever accepts them.
+ * load. We normalise away common separators (spaces and hyphens) before
+ * checking for nine digits, so "123-45-6789" is accepted &mdash; the rule
+ * validates the underlying value, not its punctuation, consistent with how
+ * marital status ignores case. A missing SSN is treated as a required-field
+ * violation since this rule owns the field.
  */
 @Component
 public class SsnFormatRule implements EditRule {
 
+    // Precompiled to make this component completely stateless like all the other rules.
+    // Prevents any but 9 digits.
     private static final Pattern NINE_DIGITS = Pattern.compile("\\d{9}");
 
     @Override
@@ -48,7 +51,10 @@ public class SsnFormatRule implements EditRule {
                     "Social Security Number is required."));
         }
 
-        if (!NINE_DIGITS.matcher(ssn).matches()) {
+        // Normalise away common separators so "123-45-6789" is accepted; we
+        // validate the underlying value, not its punctuation.
+        String normalized = ssn.replaceAll("[\\s-]", "");
+        if (!NINE_DIGITS.matcher(normalized).matches()) {
             return Optional.of(new Violation(
                     id(),
                     severity(),

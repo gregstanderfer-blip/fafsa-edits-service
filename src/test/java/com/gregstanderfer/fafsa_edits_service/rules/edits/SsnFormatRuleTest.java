@@ -49,10 +49,21 @@ class SsnFormatRuleTest {
     }
 
     @Test
-    void failsForDashSeparatedSsn() {
-        // Strict 9-digit contract: separators are not accepted.  There will need to preparing on the
-        // client side to make sure it is correct.
-        assertThat(rule.evaluate(applicationWithSsn("123-45-6789"))).isPresent();
+    void passesForDashSeparatedSsn() {
+        // Separators are normalised away before validation, consistent with how
+        // marital status ignores case.
+        assertThat(rule.evaluate(applicationWithSsn("123-45-6789"))).isEmpty();
+    }
+
+    @Test
+    void passesForSpaceSeparatedSsn() {
+        assertThat(rule.evaluate(applicationWithSsn("123 45 6789"))).isEmpty();
+    }
+
+    @Test
+    void failsForLettersEvenAfterNormalisation() {
+        // Only spaces/hyphens are stripped, so non-numeric content still fails.
+        assertThat(rule.evaluate(applicationWithSsn("12-34-five"))).isPresent();
     }
 
     @Test
