@@ -22,8 +22,6 @@ import java.util.Optional;
 @Component
 public class DependentParentIncomeRule implements EditRule {
 
-    private static final String DEPENDENT = "dependent";
-
     @Override
     public String id() {
         return "DEPENDENT_PARENT_INCOME";
@@ -36,7 +34,7 @@ public class DependentParentIncomeRule implements EditRule {
 
     @Override
     public Optional<Violation> evaluate(FafsaApplication application) {
-        if (!isDependent(application.dependencyStatus())) {
+        if (!application.isDependent()) {
             return Optional.empty();
         }
 
@@ -50,9 +48,5 @@ public class DependentParentIncomeRule implements EditRule {
                     "Parent income is required when dependency status is dependent."));
         }
         return Optional.empty();
-    }
-
-    private static boolean isDependent(String dependencyStatus) {
-        return dependencyStatus != null && DEPENDENT.equalsIgnoreCase(dependencyStatus.trim());
     }
 }

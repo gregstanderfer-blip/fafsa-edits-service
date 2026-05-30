@@ -13,4 +13,16 @@ public record FafsaApplication(
         Household household,
         Income income,
         String stateOfResidence) {
+
+    private static final String DEPENDENT = "dependent";
+
+    /**
+     * Whether the student is a dependent. Parent information (income, etc.) is
+     * only relevant when this is true. Matched case-insensitively and trimmed so
+     * the interpretation of "dependent" lives in one place rather than being
+     * re-derived in each rule.
+     */
+    public boolean isDependent() {
+        return dependencyStatus != null && DEPENDENT.equalsIgnoreCase(dependencyStatus.trim());
+    }
 }
