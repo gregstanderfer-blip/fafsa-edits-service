@@ -66,8 +66,7 @@ what I saw from the rules or how I reasoned this.
 
 Violations carry a `Severity` (`ERROR` or `WARNING`). `success` is `true` only
 when there are no `ERROR`s; warnings are reported but do not fail the
-application. All seven rules are `ERROR`s today — severity exists so a future
-soft check (e.g. "income looks unusually high") can warn without failing.
+application. All seven rules are `ERROR`s today because none seem like `WARNING` to me.
 
 ## One violation per rule
 
@@ -86,6 +85,10 @@ formatting:
 - SSN: spaces and hyphens stripped, so `123-45-6789` is accepted.
 - Marital and dependency status: case-insensitive and trimmed.
 - State code: trimmed and upper-cased, so `ca` is accepted.
+
+I would need to talk to the customer/PM more about what we expected from this, but I decided to 
+be more broad since I was thinking of multiple apis using this and these usually are standard and
+ok.
 
 ## Presence vs value, and required-field decisions
 
